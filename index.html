@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Embape — Machine Learning &amp; Computer Vision</title>
+<meta name="description" content="Portfolio of Ahmed Embape, AI engineer working in machine learning and computer vision: TrashNet waste classification, CareerLens CV-to-job matching, a water-tank digital twin, anemia detection research and lecture-video processing.">
+<meta name="author" content="Ahmed Embape">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmed Embape — Machine Learning &amp; Computer Vision">
+<meta property="og:description" content="I build machine learning models in Python, end to end. Every number here comes from a measured run, not an estimate.">
+<meta property="og:url" content="https://ahmedembape.github.io/">
+<meta property="og:image" content="https://ahmedembape.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8F6F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F1D33'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='%23F8F6F1'%3EAE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F8F6F1;
+    --ink:#0F1D33;
+    --body:#33405A;
+    --muted:#5B6577;
+    --line:#E2DCD0;
+    --accent:#C0442B;
+    --max:1120px;
+    --pad:clamp(20px,5vw,56px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.66;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(192,68,43,.18)}
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.012em;margin:0}
+  h4{margin:0}
+  p{margin:0}
+  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+
+  /* nav */
+  .top{position:sticky;top:0;z-index:50;background:rgba(248,246,241,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:500;font-size:14px}
+  .mark{width:34px;height:34px;border:1px solid var(--ink);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:17px;flex:0 0 auto}
+  .nav{display:flex;align-items:center;gap:32px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .nav a{text-decoration:none;color:inherit}
+  .nav a:hover{color:var(--ink)}
+  .nav .cta{color:var(--ink);border:1px solid var(--ink);padding:9px 16px}
+
+  /* hero */
+  .hero{padding:88px 0 84px}
+  .heroGrid{display:grid;grid-template-columns:1fr 366px;gap:58px;align-items:start}
+  .hero h1{font-size:124px;line-height:.84;letter-spacing:-.015em;margin:26px 0 0}
+  .hero h1 .dot{color:var(--accent)}
+  .role{display:flex;gap:18px;align-items:baseline;margin-top:30px}
+  .role b{font-weight:500;font-size:21px;letter-spacing:-.01em}
+  .role span{font-size:14px;color:var(--muted)}
+  .lede{margin-top:34px;max-width:60ch;font-size:18.5px;line-height:1.68;color:var(--body)}
+  .links{display:flex;gap:44px;margin-top:44px;flex-wrap:wrap}
+  .links a{text-decoration:none;color:var(--ink);font-size:14px}
+  .links a .k{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .links a .v{border-bottom:1px solid var(--accent);padding-bottom:2px}
+  .links a:hover .v{color:var(--accent)}
+  .meta{display:flex;gap:40px;margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .meta a{color:inherit;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+  .ph{margin:0}
+  .ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 14%;border:1px solid var(--line)}
+  .ph figcaption{margin-top:11px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+  /* section heads */
+  .sec-head{display:flex;align-items:baseline;gap:22px;padding-top:26px;border-top:1px solid var(--ink)}
+  .sec-num{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:600;color:var(--accent)}
+  .sec-head h2{font-size:40px}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);margin-bottom:12px}
+  section{scroll-margin-top:90px}
+  .sec{padding:56px 0 0}
+
+  /* profile */
+  .grid-2{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;margin-top:40px;align-items:start}
+  .prose p{font-size:17px;line-height:1.76;color:var(--body)}
+  .prose p+p{margin-top:18px}
+  .panel{border:1px solid var(--line);padding:26px}
+  .kicker{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .skill-group h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:16px 0 6px}
+  .skill-group:first-of-type h4{margin-top:0}
+  .skill-group p{font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .timeline{margin-top:2px}
+  .tl-item{padding:16px 0;border-top:1px solid var(--line)}
+  .tl-item:first-child{border-top:0;padding-top:0}
+  .tl-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .tl-item h3{font-size:23px;margin:9px 0 4px}
+  .tl-item p{font-size:14.5px;color:var(--muted)}
+
+  /* projects */
+  .project{padding:52px 0 68px;border-bottom:1px solid var(--line)}
+  .project:last-child{border-bottom:0;padding-bottom:20px}
+  .p-title{font-size:60px;line-height:1.02;max-width:26ch}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 12px}
+  .chip.hot{color:var(--accent);border-color:rgba(192,68,43,.35)}
+  .p-what{margin-top:26px;max-width:66ch;font-size:17.5px;line-height:1.7;color:var(--body)}
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .fig{padding:28px 26px 28px 0;border-right:1px solid var(--line)}
+  .fig:last-child{border-right:0}
+  .fig b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:54px;line-height:1;letter-spacing:-.005em}
+  .fig span{display:block;margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted);max-width:25ch}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;margin-top:44px}
+  .block h4{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+  .block p{font-size:16px;line-height:1.72;color:#3B475E}
+  .p-links{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+  .p-links a{font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+  .p-links a:hover{color:var(--accent)}
+  .status{display:inline-block;margin-top:28px;padding:9px 16px;border:1px solid rgba(192,68,43,.35);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+
+  /* chart */
+  .chart{margin-top:40px;border:1px solid var(--line);padding:clamp(18px,3vw,28px)}
+  .chart-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .chart-top h4{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:600}
+  .chart-top span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .plot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,48px);align-items:end;height:200px;border-bottom:1px solid var(--ink)}
+  .group{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,22px);height:100%}
+  .bar-wrap{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;width:min(74px,26%)}
+  .val{font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:600;margin-bottom:8px}
+  .bar{width:100%;background:#D9D3C7;min-height:2px}
+  .bar.hot{background:var(--accent)}
+  .axis{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,48px);margin-top:12px}
+  .axis div{text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;font-size:13px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:1px}
+  .legend i.a{background:var(--accent)}
+  .legend i.b{background:#D9D3C7}
+
+  /* help cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
+  .card{border:1px solid var(--line);padding:26px}
+  .card h3{font-size:25px;margin-bottom:10px}
+  .card p{font-size:15.5px;line-height:1.65;color:var(--muted)}
+
+  /* contact */
+  .contact{border-top:1px solid var(--ink);margin-top:64px;padding:56px 0 72px}
+  .contact h2{font-size:clamp(34px,5vw,58px);line-height:1.02;max-width:24ch;margin-top:14px}
+  .contact .prose{margin-top:20px;max-width:64ch}
+  .find{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+  .find a{background:var(--paper);padding:22px;text-decoration:none;display:block}
+  .find a:hover .v{color:var(--accent)}
+  .find .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block}
+  .find .v{display:block;margin-top:10px;font-size:15px;color:var(--ink);word-break:break-word}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 40px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  @media (max-width:980px){
+    .heroGrid{grid-template-columns:1fr 300px;gap:40px}
+    .hero h1{font-size:100px}
+    .grid-2{grid-template-columns:1fr;gap:32px}
+    .p-title{font-size:50px}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .top .wrap{height:62px}
+    .nav{display:none}
+    .hero{padding:0 0 48px}
+    .heroGrid{grid-template-columns:1fr;gap:0}
+    .ph{margin:0 calc(var(--pad) * -1) 26px;order:1}
+    .ph img{aspect-ratio:4/5;border-left:0;border-right:0;border-top:0;object-position:50% 12%}
+    .ph figcaption{display:none}
+    .heroL{order:2}
+    .hero h1{font-size:68px;margin-top:14px}
+    .role{flex-direction:column;gap:6px;margin-top:16px}
+    .role b{font-size:18px}
+    .lede{margin-top:22px;font-size:16px;line-height:1.62}
+    .links{flex-direction:column;gap:18px;margin-top:30px}
+    .meta{gap:18px;flex-wrap:wrap;margin-top:32px;font-size:10.5px}
+    .sec{padding:40px 0 0}
+    .sec-head h2{font-size:32px}
+    .sec-head{gap:14px;padding-top:20px}
+    .grid-2{margin-top:26px}
+    .prose p{font-size:16px}
+    .project{padding:34px 0 48px}
+    .p-title{font-size:40px}
+    .p-what{font-size:16px;margin-top:20px}
+    .figures{grid-template-columns:1fr 1fr;margin-top:34px}
+    .fig{border-right:0;border-bottom:1px solid var(--line);padding:22px 16px 22px 0}
+    .fig:nth-child(odd){border-right:1px solid var(--line)}
+    .fig b{font-size:44px}
+    .two-col{grid-template-columns:1fr;gap:28px;margin-top:34px}
+    .block p{font-size:15.5px}
+    .plot{height:160px}
+    .cards{grid-template-columns:1fr}
+    .card h3{font-size:22px}
+    .contact{margin-top:44px;padding:40px 0 52px}
+    .find{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">AE</span><span>Ahmed Embape</span></a>
+    <nav class="nav">
+      <a href="#profile">Profile</a>
+      <a href="#work">Work</a>
+      <a href="#systems">Systems</a>
+      <a href="#software">Software</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="heroL">
+          <div class="label">Machine learning · Computer vision</div>
+          <h1>Ahmed Embape<span class="dot">.</span></h1>
+          <div class="role"><b>AI Engineer</b><span>Machine Learning &amp; Computer Vision</span></div>
+        </div>
+        <figure class="ph">
+          <img src="portrait.jpg" alt="Ahmed Embape, AI engineer">
+          <figcaption>Mansoura, Egypt · 2026</figcaption>
+        </figure>
+      </div>
+      <p class="lede">I build machine learning models in Python, end to end: preparing the data, training the model, measuring it against a baseline, and shipping it as something that runs. Every number here comes from a measured run, not an estimate.</p>
+      <div class="links">
+        <a href="https://github.com/AhmedEmbape" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">github.com/AhmedEmbape</span></a>
+        <a href="https://www.linkedin.com/in/ahmed-embape-1507532b6/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">in/ahmed-embape-1507532b6</span></a>
+        <a href="https://trashnet-web.vercel.app" target="_blank" rel="noopener"><span class="k">Live demo</span><span class="v">trashnet-web.vercel.app</span></a>
+      </div>
+      <div class="meta">
+        <span>Mansoura, Egypt</span>
+        <span>Portfolio · 2026</span>
+        <span><a href="Ahmed-Embape-Portfolio.pdf">Download PDF</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Profile</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="grid-2">
+        <div class="prose">
+          <p>Computer Science student at Mansoura University, working on computer vision and deep learning. My work follows one shape: start from real data, build a simple baseline, then improve on it with transfer learning or a better architecture, and show both numbers side by side.</p>
+          <p>That habit came from the projects here. On TrashNet I trained a from-scratch CNN and a MobileNetV2 model on the same data and the same 377-image test split, so the gain from transfer learning is a figure rather than a claim. On a water-tank digital twin I compared a PID controller against plain ON/OFF control and wrapped the system in 19 automated tests, so its behaviour could be checked instead of described.</p>
+          <p>Right now I am rebuilding an existing VGG / Inception / DenseNet ensemble for anemia detection from conjunctiva images, with an external dataset held out as a real test.</p>
+          <p>I work in Python with PyTorch and TensorFlow, and I care about the unglamorous parts: correct splits, augmentation that does not destroy the signal, macro-F1 instead of accuracy alone, and code another person can actually run.</p>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="kicker">What I work with</div>
+            <div class="skill-group">
+              <h4>Programming &amp; Data</h4>
+              <p>Python &amp; AI Fundamentals, NumPy &amp; Pandas, Data Analysis &amp; Visualization, Data Preprocessing</p>
+            </div>
+            <div class="skill-group">
+              <h4>Machine Learning</h4>
+              <p>Machine Learning, Regression &amp; Classification, Clustering &amp; PCA, Model Evaluation &amp; Tuning</p>
+            </div>
+            <div class="skill-group">
+              <h4>Deep Learning &amp; Vision</h4>
+              <p>Deep Learning, Computer Vision, MediaPipe, YOLO, Object Detection</p>
+            </div>
+            <div class="skill-group">
+              <h4>Tools</h4>
+              <p>PyTorch, TensorFlow, OpenCV</p>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <div class="kicker">Education &amp; training</div>
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-tag">In progress</span>
+                <h3>BSc Computer Science</h3>
+                <p>Faculty of Computers and Information, Mansoura University, Egypt</p>
+              </div>
+              <div class="tl-item">
+                <span class="tl-tag">Training</span>
+                <h3>Machine Learning</h3>
+                <p>National Telecommunication Institute (NTI), Mansoura</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Selected work</h2>
+        <span class="rule"></span>
+      </div>
+
+      <article class="project">
+        <h3 class="p-title">TrashNet: waste image classification</h3>
+        <div class="chips">
+          <span class="chip hot">Team project · NTI Mansoura</span>
+          <span class="chip">PyTorch</span>
+          <span class="chip">Transfer learning</span>
+          <span class="chip">Six classes</span>
+        </div>
+        <p class="p-what">A classifier that takes one photo of a single item and sorts it into cardboard, glass, metal, paper, plastic or trash. Two models were trained on identical data: a small CNN built from scratch, and a MobileNetV2 model using transfer learning.</p>
+
+        <div class="figures">
+          <div class="fig"><b>87.0%</b><span>Accuracy on the 377-image test set</span></div>
+          <div class="fig"><b>85.1%</b><span>Macro-F1, the metric used to pick the checkpoint</span></div>
+          <div class="fig"><b>+10.1 pts</b><span>Accuracy gained over the from-scratch CNN</span></div>
+          <div class="fig"><b>7,686</b><span>Trainable parameters in the classification head</span></div>
+        </div>
+
+        <div class="two-col">
+          <div class="block">
+            <h4>My part</h4>
+            <p>I built the MobileNetV2 model: a frozen ImageNet backbone running as a cached feature extractor, feeding a 7,686-parameter head trained with AdamW, with the best checkpoint selected by macro-F1 rather than accuracy.</p>
+          </div>
+          <div class="block">
+            <h4>The comparison</h4>
+            <p>Both models saw the same images at 160×160 and were scored on the same held-out split, so the gap between them is the transfer learning, not a different dataset or tuning budget.</p>
+          </div>
+        </div>
+
+        <div class="chart">
+          <div class="chart-top">
+            <h4>MobileNetV2 vs. CNN trained from scratch</h4>
+            <span>Test set · 377 images</span>
+          </div>
+          <div class="plot">
+            <div class="group">
+              <div class="bar-wrap"><span class="val">87.0%</span><div class="bar hot" style="height:87%"></div></div>
+              <div class="bar-wrap"><span class="val">76.9%</span><div class="bar" style="height:76.9%"></div></div>
+            </div>
+            <div class="group">
+              <div class="bar-wrap"><span class="val">85.1%</span><div class="bar hot" style="height:85.1%"></div></div>
+              <div class="bar-wrap"><span class="val">75.0%</span><div class="bar" style="height:75%"></div></div>
+            </div>
+          </div>
+          <div class="axis"><div>Accuracy</div><div>Macro-F1</div></div>
+          <div class="legend">
+            <span><i class="a"></i>MobileNetV2, transfer learning</span>
+            <span><i class="b"></i>CNN, trained from scratch</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="block">
+            <h4>Data</h4>
+            <p>Six classes at 160×160. The test set holds 377 images that neither model trained on, and both were scored on exactly that set.</p>
+          </div>
+          <div class="block">
+            <h4>Stack</h4>
+            <p>PyTorch for training. The trained model is served through a small web demo, so the result can be tried with a photo instead of trusted from a table.</p>
+          </div>
+        </div>
+
+        <div class="p-links">
+          <a href="https://trashnet-web.vercel.app" target="_blank" rel="noopener">Live demo →</a>
+          <a href="https://github.com/AhmedEmbape/trashnet-waste-classifier" target="_blank" rel="noopener">Code on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3 class="p-title">CareerLens: matching a CV to real job postings</h3>
+        <div class="chips">
+          <span class="chip hot">ML product</span>
+          <span class="chip">Python · scikit-learn</span>
+          <span class="chip">TF-IDF + SGD</span>
+          <span class="chip">41 job fields</span>
+        </div>
+        <p class="p-what">A web app that reads a CV and finds the jobs that fit it. It predicts the best-fit job fields, ranks 13,842 indexed job postings by match, shows the skills the CV already has and the ones missing for each posting, and scores the CV line by line. Free, no sign-up, and uploaded files are never stored.</p>
+
+        <div class="figures">
+          <div class="fig"><b>0.694</b><span>Macro-F1 on the held-out test set</span></div>
+          <div class="fig"><b>0.440</b><span>Macro-F1 of the keyword-overlap baseline on the same test</span></div>
+          <div class="fig"><b>93.5%</b><span>Top-3 field accuracy: the right field in the first three</span></div>
+          <div class="fig"><b>13,842</b><span>Job postings in the index the app ranks</span></div>
+        </div>
+
+        <div class="two-col">
+          <div class="block">
+            <h4>The model</h4>
+            <p>TF-IDF features with an SGD logistic-regression classifier over 41 job fields, trained on 141,886 real job ads from 2020–2023. Splits are grouped by company, so no employer appears in both training and test, and the model was chosen on validation before the test set was touched once.</p>
+          </div>
+          <div class="block">
+            <h4>How it is checked</h4>
+            <p>Published metrics with a 95% confidence interval of 0.685–0.704, per-class F1, a confusion matrix, and 33 unit and API tests.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="block">
+            <h4>In the product</h4>
+            <p>Ranked job matches with the matched and missing skills for each posting, a CV health checklist, a CV score that names the exact lines to fix, skill gaps across the matches, a check against a pasted job ad, saved jobs and CSV export.</p>
+          </div>
+          <div class="block">
+            <h4>Stated limits</h4>
+            <p>The classifier learns from job ads rather than CVs, so a domain shift between the two is real; some categories overlap (JavaScript and Node.js, QA and QA Automation); and the "Other" class is ambiguous. All three are written down in the repo.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="block">
+            <h4>Why it is different</h4>
+            <p>Jobscan and Teal score a CV against one job description the user pastes in. CareerLens starts from the CV and finds the postings, then shows the missing skills for each one, with the method and its errors public.</p>
+          </div>
+          <div class="block">
+            <h4>Stack</h4>
+            <p>Python with scikit-learn for the model, a dependency-light service (numpy and pypdf at runtime) on Vercel or in Docker, and a single-page UI that always calls the real trained model.</p>
+          </div>
+        </div>
+
+        <div class="p-links">
+          <a href="https://github.com/AhmedEmbape/cereer-lens" target="_blank" rel="noopener">Code on GitHub →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="systems" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Systems &amp; research</h2>
+        <span class="rule"></span>
+      </div>
+
+      <article class="project">
+        <h3 class="p-title">Water-tank digital twin</h3>
+        <div class="chips">
+          <span class="chip hot">Team project</span>
+          <span class="chip">Python · MQTT · ESP32</span>
+          <span class="chip">Control systems</span>
+        </div>
+        <p class="p-what">A software twin of a water tank, driven by a simulated ESP32 rig over MQTT, with the physical tank as the intended deployment. It reads live telemetry, runs two control strategies against the same tank model, answers what-if questions, and raises alarms when the sensor goes stale or the device drops offline.</p>
+
+        <div class="figures">
+          <div class="fig"><b>280 s</b><span>Time for the PID controller to settle at the target level in the simulation</span></div>
+          <div class="fig"><b>2.2%</b><span>Overshoot at that setpoint</span></div>
+          <div class="fig"><b>19</b><span>Automated tests covering the twin's behaviour</span></div>
+          <div class="fig"><b>1 Hz</b><span>Telemetry rate the twin reads from the simulated ESP32 node</span></div>
+        </div>
+
+        <div class="two-col">
+          <div class="block">
+            <h4>My part</h4>
+            <p>The ESP32 sensor node: an ultrasonic level sensor, a potentiometer and JSON telemetry at 1 Hz, simulated in Wokwi and wired to the twin's MQTT contract.</p>
+          </div>
+          <div class="block">
+            <h4>Why it holds up</h4>
+            <p>Two controllers, one tank model, one set of measurements. The comparison is reproducible, and the tests catch regressions before any physical rig is involved.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3 class="p-title">Anemia detection from conjunctiva images</h3>
+        <div class="chips">
+          <span class="chip hot">Research in progress</span>
+          <span class="chip">Medical imaging</span>
+          <span class="chip">Transfer learning</span>
+        </div>
+        <p class="p-what">Detecting anemia from photographs of the inner eyelid, where the pallor of the conjunctiva carries the signal. We started from an existing ensemble of VGG, Inception and DenseNet models and are rebuilding it as a cleaner transfer-learning pipeline.</p>
+
+        <div class="two-col">
+          <div class="block">
+            <h4>What changes</h4>
+            <p>Colour is the signal, so the augmentation keeps it intact. Normalization uses statistics from our own data, and models are ranked by AUC and by sensitivity at high specificity rather than raw accuracy.</p>
+          </div>
+          <div class="block">
+            <h4>How it is checked</h4>
+            <p>A separate public dataset, kept out of training, will be used as a cross-dataset test, so the result reflects a new population and not just a new split of the same images.</p>
+          </div>
+        </div>
+
+        <div class="status">In progress · No results published yet</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="software" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Software</h2>
+        <span class="rule"></span>
+      </div>
+
+      <article class="project">
+        <h3 class="p-title">Smart Lecture Archiving System</h3>
+        <div class="chips">
+          <span class="chip hot">Personal project</span>
+          <span class="chip">Python · OpenCV · NumPy</span>
+          <span class="chip">Signal &amp; image processing</span>
+        </div>
+        <p class="p-what">A pipeline that turns a long, noisy lecture recording into three study-ready outputs: clean whiteboard images, denoised audio and a searchable transcript.</p>
+
+        <div class="two-col">
+          <div class="block">
+            <h4>Board frames</h4>
+            <p>OpenCV reads the video and NumPy compares consecutive frames, so an image is saved only when the writing on the board has actually changed. A grayscale, threshold and resize pass then cleans each saved frame.</p>
+          </div>
+          <div class="block">
+            <h4>Audio &amp; transcript</h4>
+            <p>Noise is estimated in the STFT domain and subtracted, then reconstructed with ISTFT. Speech recognition turns the cleaned audio into text, and keywords such as exam, quiz and assignment are linked to their timestamps.</p>
+          </div>
+        </div>
+
+        <div class="p-links">
+          <a href="https://github.com/AhmedEmbape/Lecture_Archiving_System" target="_blank" rel="noopener">Code on GitHub →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="help" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>How I can help</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>Image classification</h3>
+          <p>CNNs and transfer learning for single-label classification, from dataset cleaning to a model that runs behind a simple interface.</p>
+        </div>
+        <div class="card">
+          <h3>Detection &amp; vision pipelines</h3>
+          <p>YOLO, MediaPipe and OpenCV for object detection, landmarks, frame extraction and image enhancement.</p>
+        </div>
+        <div class="card">
+          <h3>Model evaluation &amp; tuning</h3>
+          <p>Baseline comparisons, macro-F1, confusion matrices and checkpoint selection that follows the metric that matters.</p>
+        </div>
+        <div class="card">
+          <h3>Data analysis</h3>
+          <p>Pandas and NumPy work: cleaning, preprocessing, exploratory analysis and charts that say what the data actually shows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="kicker">Contact</div>
+      <h2>Baseline first, then the improvement, both on the same test split.</h2>
+      <div class="prose">
+        <p>Accuracy, precision, recall, F1 and a confusion matrix, not one headline number. Code, weights and run instructions so the result can be reproduced.</p>
+      </div>
+      <div class="find">
+        <a href="https://github.com/AhmedEmbape" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">github.com/AhmedEmbape</span></a>
+        <a href="https://www.linkedin.com/in/ahmed-embape-1507532b6/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/ahmed-embape-1507532b6</span></a>
+        <a href="https://trashnet-web.vercel.app" target="_blank" rel="noopener"><span class="k">Live demo</span><span class="v">trashnet-web.vercel.app</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ahmed Embape · Portfolio 2026</span>
+    <span>Mansoura, Egypt</span>
+  </div>
+</footer>
+
+</body>
+</html>
